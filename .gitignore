@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/resources/
+/resources/*
+!/resources/app/
+/resources/app/*
+!/resources/app/app/
+!/resources/app/core/
+!/resources/app/package.json
+**/.env*
+**/*.log
+**/*.bak
+**/*.tmp

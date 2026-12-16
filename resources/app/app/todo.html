@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'">
+<title>待办便签</title>
+<link rel="stylesheet" href="todo.css">
+<main>
+  <header><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="m7 12 3 3 7-7"/></svg>
+    <button id="tasks">待办 <b id="count">0</b></button><button id="calendar">日历</button><time></time><button id="pin" title="置顶便签" type="button" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 3h6l-1 6 3 4v2H7v-2l3-4z"/>
+        <path d="M12 15v6"/>
+      </svg>
+    </button><button id="fold" title="收起">−</button>
+  </header>
+  <section>
+    <aside hidden>
+      <nav><button id="prev" title="上月">‹</button><strong></strong><button id="next" title="下月">›</button><button id="today">今天</button></nav>
+      <div id="days"></div>
+      <div id="summary"></div>
+    </aside>
+    <div id="list"></div>
+    <button id="clear" hidden>清除示例</button>
+    <small role="status"></small>
+    <form id="add"><input maxlength="500" required autocomplete="off" aria-label="新待办"><button title="添加待办">+</button></form>
+
+  </section>
+  <div id="left-edge" class="edge"></div>
+  <div id="bottom-edge" class="edge"></div>
+  <div id="grip" class="edge" title="拖动调整大小，双击恢复自动大小"></div>
+</main>
+<template>
+  <article><input type="checkbox" aria-label="完成状态"><button class="task" title="编辑待办"><span></span><em></em></button><button class="remove" title="删除">×</button></article>
+  <form class="edit"><input required maxlength="500" aria-label="待办内容"><div><input type="date" aria-label="截止日期"><input type="time" aria-label="时间"></div><div><button type="button">取消</button><button>保存</button></div></form>
+</template>
+<script src="todo-renderer.js"></script>
+</html>

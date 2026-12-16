@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="selection-translation-renderer.js"></script>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.75 "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: Canvas; color: CanvasText; }
+  header { flex: none; min-height: 32px; background: light-dark(#f1f3f5, #202124); app-region: drag; }
+  .titlebar { margin-left: env(titlebar-area-x, 0px); width: env(titlebar-area-width, 100%); min-height: 32px; height: env(titlebar-area-height, 32px); display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-left: 12px; padding-right: 4px; font-size: 12px; }
+  #window-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  main { flex: 1; min-height: 0; padding: 20px 24px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  main[data-kind="loading"], main[data-kind="error"] { color: light-dark(#515666, #b6bbca); }
+  math { font-family: "Cambria Math", math; white-space: normal; }
+  .formula-display { display: block; margin-block: 0.55em; padding-block: 0.15em; overflow-x: auto; overflow-y: hidden; }
+  .formula-display > .katex { display: block; width: max-content; margin-inline: auto; }
+  footer:has(#copy:not([hidden])) { height: 56px; flex: none; display: flex; justify-content: flex-end; align-items: center; padding: 0 24px; border-top: 1px solid light-dark(#e7e8ed, #383b45); }
+  #copy { font: inherit; padding: 4px 14px; border-radius: 6px; border: 0; cursor: pointer; background: #315cba; color: white; }
+  #copy:hover { background: #264a9a; }
+  #pin { app-region: no-drag; flex: none; width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; color: CanvasText; background: transparent; cursor: pointer; }
+  #pin:hover { background: color-mix(in srgb, CanvasText 10%, transparent); }
+  #pin svg { transform: rotate(24deg); }
+  #pin[aria-pressed="true"] { color: light-dark(#244ba3, #bbcfff); background: light-dark(#dce8fb, #303e60); }
+  #pin[aria-pressed="true"] svg { transform: none; }
+  #pin[aria-pressed="true"] svg path:first-child { fill: currentColor; }
+</style>
+<header>
+  <div class="titlebar">
+    <span id="window-title"></span>
+    <button id="pin" type="button" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 3h6l-1 6 3 4v2H7v-2l3-4z"/>
+        <path d="M12 15v6"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main aria-live="polite" tabindex="0"></main>
+<footer><button id="copy" type="button" hidden></button></footer>

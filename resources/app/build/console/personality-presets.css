@@ -1,0 +1,32 @@
+.personality-presets {
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 12px;
+  margin-block: 2px 14px;
+  padding: 14px 16px;
+}
+.personality-presets h2 { font-size: 1rem; margin: 0 0 4px; }
+.personality-presets p { opacity: .75; margin: 0; font-size: .875rem; }
+.personality-list { display: grid; list-style: none; padding: 0; margin: 10px 0; }
+.personality-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+.personality-name { flex: 1; overflow-wrap: anywhere; }
+.personality-name small { padding: 2px 6px; margin-inline-start: 8px; background: color-mix(in srgb, currentColor 10%, transparent); border-radius: 4px; }
+.personality-empty, .personality-status { opacity: .8; font-size: .875rem; }
+.personality-status:not(:empty) { margin-top: 8px; }
+.personality-presets summary { cursor: pointer; width: fit-content; font-size: .875rem; }
+.personality-form { display: grid; gap: 8px; margin-top: 10px; justify-items: start; }
+.personality-form input, .personality-form textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 6px;
+  padding: 7px 9px;
+  width: min(100%, 440px);
+}
+.personality-form textarea { width: 100%; resize: vertical; }
